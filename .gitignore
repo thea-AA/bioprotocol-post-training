@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+
+# Generated data and artifacts
+data/
+reports/
+outputs/
+checkpoints/
+runs/
+wandb/
+logs/
+
+# Model weights
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Local environment
+.env
+.env.*
