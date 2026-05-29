@@ -36,6 +36,16 @@ Main observations:
 ## Repository Structure
 
 ```text
+configs/
+  sft_qwen3_4b.yaml                       # Reference SFT configuration
+  dpo_qwen3_4b.yaml                       # Reference DPO and preference configuration
+  eval_qwen3_4b.yaml                      # Reference evaluation configuration
+examples/
+  sample_instruction.jsonl                # Minimal instruction data examples
+  sample_preference.jsonl                 # Minimal chosen/rejected examples
+docs/
+  data_format.md                          # Instruction and preference schemas
+  results.md                              # Public held-out subset result summary
 scripts/
   prepare_hf_ord_err_data.py              # Build ORD/ERR instruction JSONL from the HF dataset
   build_qwen3_preference_pairs.py         # Base ordering/correction preference pairs
@@ -50,6 +60,8 @@ scripts/
 ```
 
 Generated data, adapters, logs, and cluster-specific scripts are intentionally excluded from this public repository.
+
+See `docs/data_format.md` for JSONL schemas and `docs/results.md` for the public result summary.
 
 ## Data Preparation
 

@@ -1,0 +1,31 @@
+model_name: Qwen/Qwen3-4B-Instruct-2507
+sft_adapter_dir: outputs/sft_qwen3_4b_ord_err
+preference_file: data/qwen3/ord_err_preference_pairs_train_stratified.jsonl
+output_dir: outputs/dpo_qwen3_4b_ord_err
+
+max_length: 2048
+max_prompt_length: 1536
+num_train_epochs: 1
+learning_rate: 5.0e-6
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+beta: 0.1
+load_in_4bit: true
+
+logging_steps: 10
+save_steps: 100
+
+preference_construction:
+  instruction_file: data/qwen3/ord_err_train.jsonl
+  error_repeat: 2
+  hard_error_repeat: 0
+  preservation_quotas:
+    volume: 45
+    routine_operation: 40
+    reagent_or_buffer: 35
+    container_or_device: 30
+    time: 25
+    temperature: 12
+    concentration_or_size: 10
+    speed_or_pressure: 3
+    other: 0

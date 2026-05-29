@@ -1,0 +1,22 @@
+model_name: Qwen/Qwen3-4B-Instruct-2507
+adapter_dir: outputs/dpo_qwen3_4b_ord_err
+eval_file: data/qwen3/ord_err_eval_300.jsonl
+out_dir: reports/eval_dpo_300
+
+per_task_limit: 300
+max_new_tokens: 256
+load_in_4bit: true
+
+metrics:
+  step_ordering:
+    - exact_match
+    - pairwise_ordering_accuracy
+    - kendall_tau
+    - edit_distance
+    - normalized_edit_distance
+    - parsing_failure_rate
+  error_correction:
+    - accuracy
+    - precision
+    - recall
+    - f1
